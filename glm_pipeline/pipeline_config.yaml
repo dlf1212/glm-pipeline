@@ -1,0 +1,53 @@
+# 当前配置：全部角色走 glm-4.7-flash（免费）
+# 切回 4.7：premium 改 "glm-4.7"，premium_role 改 "developer"
+# 运行时需加 --force-zero-price（Flash 免费，价格为 0）
+
+models:
+  premium: "glm-4.7-flash"
+  fallback: "glm-4.7-flash"
+  premium_role: null
+  base_url: "https://open.bigmodel.cn/api/paas/v4"
+  provider: "zhipu"
+
+llm:
+  max_retry: 4
+  retry_base: 2.0
+  max_retry_total_timeout: 300
+  timeout: 180
+  max_tokens: 8000
+  max_output_chars: 100000
+  max_context_tokens: 200000
+  thinking: "auto"
+  fallback_probe_interval: 0
+  fallback_recover_success_count: 2
+  fallback_cooldown_seconds: 60
+  cooldown_max_seconds: 600
+  probe_daily_limit: 50
+  probe_cost_limit: 0.01
+  probe_max_interval: 300
+  failed_call_cost_ratio: 0.0
+  budget_warn_ratio: 0.8
+  log_max_bytes: 10485760
+  log_backup_count: 5
+  consecutive_fail_alert: 3
+  input_segment_threshold_tokens: 32000
+  output_segment_threshold_tokens: 2000
+
+flow:
+  developer_clarify_rounds: 1
+  code_validate: true
+  code_validate_retries: 1
+  code_validate_merged: false
+  optimize_iterations: 1
+  context_scale_steps: [1.0, 0.6, 0.3]
+
+sanitize_token_limit:
+  architect: 4000
+  developer: 8000
+  auditor: 6000
+
+dry_run_output_ratio:
+  architect: 0.4
+  developer: 0.9
+  auditor: 0.5
+  optimizer: 0.4
